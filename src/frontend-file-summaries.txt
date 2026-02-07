@@ -1,0 +1,23 @@
+{
+  "frontend/src/App.tsx": "Root application component that wraps the Scanner with ThemeProvider, InternetIdentityProvider, and Toaster for notifications and authentication.",
+  "frontend/src/pages/BluetoothScanner.tsx": "Main scanner page that manages Bluetooth device scanning using Web Bluetooth API with proper type imports, handles device discovery, calculates distances from RSSI, and displays devices in both radar and list views.",
+  "frontend/src/components/RadarDisplay.tsx": "Canvas-based radar visualization component with proper useRef initialization that displays detected Bluetooth devices as animated dots on a circular radar with distance rings and scanning sweep animation.",
+  "frontend/src/components/DeviceList.tsx": "Scrollable list component that displays detailed information for each detected Bluetooth device including name, ID, RSSI signal strength, and estimated distance.",
+  "frontend/src/index.css": "Global styles with PeterbuiltWL-inspired high-contrast color palette using OKLCH color system, now includes warning colors for alert states in both light and dark modes.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including checking discounted user status and fetching PayPal configuration from the backend.",
+  "frontend/src/lib/bluetooth.d.ts": "TypeScript type definitions for Web Bluetooth API features including requestLEScan, requestDevice, BluetoothLEScan, BluetoothAdvertisingEvent interfaces, and RequestDeviceOptions for device discovery and scanning.",
+  "frontend/src/pages/Scanner.tsx": "Main scanner page with tabbed interface for Bluetooth and Cellular scanning, now using Flat3DMapDisplay when GPS Map toggle is enabled, with proper props passed to RadarDisplay, CellularRadarDisplay, and PayPalButton components, including authentication and PayPal integration.",
+  "frontend/src/components/CellularRadarDisplay.tsx": "Canvas-based radar visualization for cellular networks that displays detected cell towers as triangles with threat indicators, pulsing alert glows for suspicious towers, and network type labels.",
+  "frontend/src/components/CellularNetworkList.tsx": "Scrollable list component displaying detailed cellular network information including cell IDs, signal strength, operator metadata, and security threat alerts with severity badges.",
+  "frontend/src/lib/cellular.d.ts": "TypeScript type definitions for cellular network information, IMSI threats, and network connection interfaces.",
+  "frontend/src/lib/cellularDetection.ts": "Client-side IMSI catcher detection module that simulates cellular network scanning and analyzes network behavior patterns to identify potential rogue cell towers based on missing metadata, abnormal signals, and suspicious attributes.",
+  "frontend/src/lib/bluetooth-types.ts": "Shared TypeScript type definitions for Bluetooth device information used across components.",
+  "frontend/src/components/PayPalButton.tsx": "PayPal payment button component that checks for discounted user access (including reserved email cc_biggs@live.com) and bypasses payment for privileged users, with all React hooks called unconditionally at the top level to comply with Rules of Hooks.",
+  "frontend/src/components/MapDisplay.tsx": "GPS map component that displays user's real-time location with Geolocation API, plots Bluetooth devices and cellular towers relative to user position, includes zoom/pan controls, and uses dark PeterbuiltWL theme with radar-like grid overlays.",
+  "frontend/src/components/FounderModal.tsx": "Modal dialog component that displays founder information (Damien - Founder & Product Architect) with badge image and professional styling.",
+  "frontend/src/components/LoginButton.tsx": "Authentication button component that handles Internet Identity login/logout with proper state management and query cache clearing.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal form component for first-time user email setup that stores email in localStorage for access verification, required when user first logs in with Internet Identity.",
+  "frontend/src/utils/webglSupport.ts": "Utility functions to check WebGL support and retrieve WebGL renderer information for 3D rendering capability detection.",
+  "frontend/src/utils/mapCoordinates.ts": "Coordinate conversion utilities that transform Bluetooth device and cellular network data into consistent 3D plane coordinates for stable marker positioning.",
+  "frontend/src/components/Flat3DMapDisplay.tsx": "React Three Fiber-based 3D map component that renders a flat plane with 3D markers for user location, Bluetooth devices, and cellular towers, with interactive camera controls (zoom, pan, tilt, rotate) and WebGL fallback handling."
+}

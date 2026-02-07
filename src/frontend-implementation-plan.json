@@ -1,0 +1,74 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Flat 3D map renderer overlay for GPS Map toggle",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a new flat (planar) 3D renderer component that mirrors MapDisplay inputs and supports zoom/pan/tilt/rotation with stable 3D markers.",
+      "acceptanceCriteria": [
+        "A new map component exists that renders a flat plane/map surface with 3D markers above it (not a globe, not terrain).",
+        "The 3D view supports user interaction for zoom, pan, tilt, and rotation.",
+        "The component accepts the same conceptual inputs as `MapDisplay` (user GPS position, bluetooth devices, cellular networks, and the active type) so it can be dropped into the current flow.",
+        "User location is rendered as a distinct 3D marker; Bluetooth devices and cellular towers are rendered as different 3D marker styles.",
+        "Marker positions remain stable relative to the map when the camera is moved (i.e., they are synchronized to the map plane coordinates)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Flat3DMapDisplay.tsx",
+          "operation": "create",
+          "description": "Implement a new flat (planar) 3D map component that acquires GPS via the browser (like MapDisplay) and renders a plane + distinct 3D markers for user/Bluetooth/Cellular; include synchronized user interactions for zoom, pan, tilt, and rotation, keeping marker positions stable in plane coordinates. Compose existing shadcn-ui components (e.g., Button, Alert) for controls/overlays; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/mapCoordinates.ts",
+          "operation": "create",
+          "description": "Add shared coordinate helper(s) to convert scanner inputs (user GPS position and relative device/network placement) into consistent local plane coordinates used by the 3D renderer to keep markers stable during camera movement."
+        },
+        {
+          "path": "frontend/src/components/MapDisplay.tsx",
+          "operation": "modify",
+          "description": "Refactor minimally (without changing behavior) to reuse or align coordinate mapping logic with the new 3D renderer where helpful (e.g., extracting any duplicated placement rules into shared utilities) while keeping MapDisplay intact for fallback usage."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Wire the new 3D renderer into the Scanner page GPS Map toggle for both Bluetooth and Cellular tabs while preserving current overlays, errors, and counts.",
+      "acceptanceCriteria": [
+        "When the user enables the existing “GPS Map” toggle in `frontend/src/pages/Scanner.tsx`, the displayed map uses the new 3D renderer.",
+        "Bluetooth tab: the map displays Bluetooth markers based on the current `bluetoothDevicesArray` data.",
+        "Cellular tab: the map displays tower markers based on the current `cellularNetworks` data.",
+        "The existing location loading state (“Acquiring GPS location...”) and geolocation error messaging remain present and functional in the 3D map view.",
+        "Device/tower counts remain visible while the map is shown."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Scanner.tsx",
+          "operation": "modify",
+          "description": "Replace the current MapDisplay usage under the existing “GPS Map” toggle with Flat3DMapDisplay for both Bluetooth and Cellular tabs, passing the same conceptual inputs (type, bluetoothDevicesArray, cellularNetworks) and ensuring the existing acquisition overlay, geolocation errors, and counts remain visible/functional via the new component. Continue composing existing shadcn-ui building blocks already used in this page; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add a non-crashing fallback when 3D rendering cannot initialize (e.g., no WebGL) with clear English messaging and continued scanner usability.",
+      "acceptanceCriteria": [
+        "If the 3D renderer cannot initialize, the UI shows a non-crashing fallback state.",
+        "The fallback state displays a clear English message explaining that 3D map rendering is unavailable in the current browser/device.",
+        "The user can still continue using the scanner UI even if the 3D map cannot render."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/webglSupport.ts",
+          "operation": "create",
+          "description": "Implement a small runtime check utility for 3D rendering capability (e.g., WebGL availability) that the 3D map component can use to decide whether to render or fall back."
+        },
+        {
+          "path": "frontend/src/components/Flat3DMapDisplay.tsx",
+          "operation": "modify",
+          "description": "Add guarded initialization and error boundaries for the 3D renderer: if initialization fails or WebGL is unavailable, show a clear English message and render a safe fallback (e.g., the existing 2D MapDisplay) so the scanner remains usable. Use shadcn-ui Alert for messaging (compose only); verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

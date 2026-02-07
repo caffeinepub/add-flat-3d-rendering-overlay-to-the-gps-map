@@ -1,0 +1,86 @@
+{
+  "kind": "build_request",
+  "title": "Add flat 3D rendering overlay to the GPS map",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a new flat (planar) 3D map renderer that uses the same GPS position + device/network inputs as the existing 2D `MapDisplay`, but renders the scene in 3D with synchronized zoom, pan, tilt, and rotation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "Add 3D rendering for the GPS map",
+          "Flat map"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new map component exists that renders a flat plane/map surface with 3D markers above it (not a globe, not terrain).",
+        "The 3D view supports user interaction for zoom, pan, tilt, and rotation.",
+        "The component accepts the same conceptual inputs as `MapDisplay` (user GPS position, bluetooth devices, cellular networks, and the active type) so it can be dropped into the current flow.",
+        "User location is rendered as a distinct 3D marker; Bluetooth devices and cellular towers are rendered as different 3D marker styles.",
+        "Marker positions remain stable relative to the map when the camera is moved (i.e., they are synchronized to the map plane coordinates)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Integrate the flat 3D map renderer into the existing Scanner page GPS Map toggle so that enabling “GPS Map” shows the new 3D map experience for both Bluetooth and Cellular tabs, while preserving current behaviors (location acquisition overlay, errors, and counts).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "Add 3D rendering for the GPS map",
+          "Flat map"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When the user enables the existing “GPS Map” toggle in `frontend/src/pages/Scanner.tsx`, the displayed map uses the new 3D renderer.",
+        "Bluetooth tab: the map displays Bluetooth markers based on the current `bluetoothDevicesArray` data.",
+        "Cellular tab: the map displays tower markers based on the current `cellularNetworks` data.",
+        "The existing location loading state (“Acquiring GPS location...”) and geolocation error messaging remain present and functional in the 3D map view.",
+        "Device/tower counts remain visible while the map is shown."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add graceful fallback behavior for environments where 3D rendering is unavailable or fails (e.g., WebGL not supported), keeping the app usable and providing clear English user-facing messaging.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "Add 3D rendering for the GPS map",
+          "Flat map"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If the 3D renderer cannot initialize, the UI shows a non-crashing fallback state.",
+        "The fallback state displays a clear English message explaining that 3D map rendering is unavailable in the current browser/device.",
+        "The user can still continue using the scanner UI even if the 3D map cannot render."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under `frontend/src/components/ui` (compose them only).",
+    "Do not edit immutable paths: `frontend/src/hooks/useInternetIdentity.ts`, `frontend/src/hooks/useInternetIdentity.tsx`, `frontend/src/hooks/useActor.ts`, `frontend/src/main.tsx`.",
+    "Backend must remain a single Motoko actor in `backend/main.mo`; no additional backend services."
+  ],
+  "nonGoals": [
+    "Do not implement a full 3D globe.",
+    "Do not implement 3D terrain/elevation rendering.",
+    "Do not add third-party authentication providers (Internet Identity only).",
+    "Do not introduce external databases or non-Motoko backends."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

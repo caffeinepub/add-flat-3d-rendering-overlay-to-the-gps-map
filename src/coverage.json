@@ -1,0 +1,76 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T10:13:15.180Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement a new flat (planar) 3D map renderer that uses the same GPS position + device/network inputs as the existing 2D `MapDisplay`, but renders the scene in 3D with synchronized zoom, pan, tilt, and rotation.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Flat3DMapDisplay.tsx",
+          "frontend/src/utils/mapCoordinates.ts",
+          "frontend/src/components/MapDisplay.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Flat3DMapDisplay.tsx",
+          "frontend/src/utils/mapCoordinates.ts"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Integrate the flat 3D map renderer into the existing Scanner page GPS Map toggle so that enabling “GPS Map” shows the new 3D map experience for both Bluetooth and Cellular tabs, while preserving current behaviors (location acquisition overlay, errors, and counts).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Scanner.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Scanner.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Add graceful fallback behavior for environments where 3D rendering is unavailable or fails (e.g., WebGL not supported), keeping the app usable and providing clear English user-facing messaging.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/utils/webglSupport.ts",
+          "frontend/src/components/Flat3DMapDisplay.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/utils/webglSupport.ts",
+          "frontend/src/components/Flat3DMapDisplay.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/frontend/canister.yaml",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/Flat3DMapDisplay.tsx",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/pages/Scanner.tsx",
+    "frontend/src/utils/mapCoordinates.ts",
+    "frontend/src/utils/webglSupport.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

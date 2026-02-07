@@ -1,0 +1,64 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-new-flat-planar-3d-map-renderer-that-uses-the-same-gps-position-device-network-inputs-as-the-existing-2d-mapdisplay-but-renders-the-scene-in-3d-with-synchronized-zoom-pan-tilt-and-rotation",
+      "featureTitle": "Implement a new flat (planar) 3D map renderer that uses the same GPS position + device/network inputs as the existing 2D `MapDisplay`, but renders the scene in 3D with synchronized zoom, pan, tilt, and rotation.",
+      "files": [
+        "frontend/src/components/Flat3DMapDisplay.tsx",
+        "frontend/src/utils/mapCoordinates.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "authorization@4.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-the-flat-3d-map-renderer-into-the-existing-scanner-page-gps-map-toggle-so-that-enabling-gps-map-shows-the-new-3d-map-experience-for-both-bluetooth-and-cellular-tabs-while-preserving-current-behaviors-location-acquisition-overlay-errors-and-counts",
+      "featureTitle": "Integrate the flat 3D map renderer into the existing Scanner page GPS Map toggle so that enabling “GPS Map” shows the new 3D map experience for both Bluetooth and Cellular tabs, while preserving current behaviors (location acquisition overlay, errors, and counts).",
+      "files": [
+        "frontend/src/pages/Scanner.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "authorization@4.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-graceful-fallback-behavior-for-environments-where-3d-rendering-is-unavailable-or-fails-e-g-webgl-not-supported-keeping-the-app-usable-and-providing-clear-english-user-facing-messaging",
+      "featureTitle": "Add graceful fallback behavior for environments where 3D rendering is unavailable or fails (e.g., WebGL not supported), keeping the app usable and providing clear English user-facing messaging.",
+      "files": [
+        "frontend/src/components/Flat3DMapDisplay.tsx",
+        "frontend/src/utils/webglSupport.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "authorization@4.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

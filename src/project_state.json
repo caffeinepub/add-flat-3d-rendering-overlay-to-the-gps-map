@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Project to add 3D rendering to an existing GPS map, specifically as a flat map with synchronized 3D objects (tilt/rotation/zoom).",
+  "architectural_notes": [
+    "Implement as a flat map base layer with a synchronized 3D overlay scene (3D objects anchored to geographic coordinates)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-a-new-flat-planar-3d-map-renderer-that-uses-the-same-gps-position-device-network-inputs-as-the-existing-2d-mapdisplay-but-renders-the-scene-in-3d-with-synchronized-zoom-pan-tilt-and-rotation",
+      "title": "Implement a new flat (planar) 3D map renderer that uses the same GPS position + device/network inputs as the existing 2D `MapDisplay`, but renders the scene in 3D with synchronized zoom, pan, tilt, and rotation.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-the-flat-3d-map-renderer-into-the-existing-scanner-page-gps-map-toggle-so-that-enabling-gps-map-shows-the-new-3d-map-experience-for-both-bluetooth-and-cellular-tabs-while-preserving-current-behaviors-location-acquisition-overlay-errors-and-counts",
+      "title": "Integrate the flat 3D map renderer into the existing Scanner page GPS Map toggle so that enabling “GPS Map” shows the new 3D map experience for both Bluetooth and Cellular tabs, while preserving current behaviors (location acquisition overlay, errors, and counts).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-graceful-fallback-behavior-for-environments-where-3d-rendering-is-unavailable-or-fails-e-g-webgl-not-supported-keeping-the-app-usable-and-providing-clear-english-user-facing-messaging",
+      "title": "Add graceful fallback behavior for environments where 3D rendering is unavailable or fails (e.g., WebGL not supported), keeping the app usable and providing clear English user-facing messaging.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add 3D rendering to the GPS map as a flat map with synchronized 3D objects (tilt/rotation/zoom).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "3d",
+  "projectName": "Add flat 3D rendering overlay to the GPS map",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
